@@ -18,6 +18,13 @@ section .bss
 
     first_copy resq 1
     second_copy resq 1
+
+    sum_result  resq 1
+    sub_result  resq 1
+    mul_result  resq 1
+    quotient_result resq 1
+    remainder_result    resq 1
+    signed_result   resq 1
 section .text
     global main
 
@@ -36,6 +43,25 @@ main:
     mov [qword_copy], r8
     mov [first_copy], r9
     mov [second_copy], r10
-
+    ;addition
+    mov rax, [first_number]
+    add rax, [second_number]
+    mov [sum_result], rax
+    ;subtraction
+    mov rax, [first_number]
+    sub rax, [second_number]
+    mov [sum_result], rax
+    ;unsigned division
+    mov rax, [first_number]
+    xor rdx, rdx
+    mov rcx, [second_number]
+    div rcx
+    mov [quotient_result], rax
+    mov [remainder_result], rdx
+    ;signed addition
+    mov rax, [signed_number]
+    add rax, [second_number]
+    mov [signed_result], rax
+    
     xor eax, eax
     ret
