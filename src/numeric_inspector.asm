@@ -32,8 +32,8 @@ main:
     ;load values from memory into registers
     movzx rax, byte [byte_value]
     movzx rcx, word [word_value]
-    movzx edx, dword [dword_value]
-    movzx r8, qword [qword_value]
+    mov edx, dword [dword_value]
+    mov r8, qword [qword_value]
     mov r9, [first_number]
     mov r10, [second_number]
     ;store register values in memory
