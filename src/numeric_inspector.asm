@@ -50,7 +50,11 @@ main:
     ;subtraction
     mov rax, [first_number]
     sub rax, [second_number]
-    mov [sum_result], rax
+    mov [sub_result], rax
+    ;multiplication
+    mov rax, [first_number]
+    imul rax, [second_number]
+    mov [mul_result], rax 
     ;unsigned division
     mov rax, [first_number]
     xor rdx, rdx
